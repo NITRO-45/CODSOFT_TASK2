@@ -1,4 +1,7 @@
 
+
+import matplotlib.pyplot as plt
+
 movies = {
     "Inception": ["Sci-Fi", "Action", "Thriller"],
     "Interstellar": ["Sci-Fi", "Adventure", "Drama"],
@@ -49,3 +52,19 @@ if isinstance(result, str):
 else:
     for movie, score in result:
         print(f"{movie} (Similarity Score: {score})")
+
+
+
+
+# Add this visualization block below your existing code
+if not isinstance(result, str) and result:
+    movie_names = [item[0] for item in result]
+    scores = [item[1] for item in result]
+
+    plt.figure(figsize=(8, 4))
+    plt.barh(movie_names, scores, color='skyblue')
+    plt.xlabel('Similarity Score (Shared Genres)')
+    plt.title(f'Top Recommendations for "{choice}"')
+    plt.gca().invert_yaxis()  # Puts the highest score at the top
+    plt.tight_layout()
+    plt.show()
